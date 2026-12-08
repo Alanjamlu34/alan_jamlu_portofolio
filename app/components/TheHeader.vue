@@ -2,7 +2,7 @@
   <header class="header" :class="{ 'header--scrolled': isScrolled }">
     <div class="container header__content">
       <div class="header__logo">
-        <span class="text-gradient fw-bold fs-large">ALAN.DEV</span>
+        <span class="text-gradient fw-bold fs-large">Alan Jamlu</span>
       </div>
       <nav class="header__nav" :class="{ 'header__nav--active': isMenuOpen }">
         <a href="#hero" class="nav-link" @click="closeMenu">Home</a>

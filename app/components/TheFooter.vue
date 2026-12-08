@@ -2,7 +2,7 @@
   <footer class="footer">
     <div :ref="setRef" class="container footer__content reveal">
       <div class="footer__brand">
-        <h2 class="text-gradient">ALAN.DEV</h2>
+        <h2 class="text-gradient">Alan Jamlu</h2>
         <p>I build solutions that solve business problems and provide delightful user experiences.</p>
       </div>
       <div class="footer__socials">
