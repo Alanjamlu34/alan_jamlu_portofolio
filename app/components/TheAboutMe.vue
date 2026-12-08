@@ -1,28 +1,40 @@
 <template>
   <section id="about" class="about">
-    <div class="container about__grid">
-      <div :ref="setRef" class="about__image-container reveal reveal-left">
-        <div class="about__image">
-          <img src="../public/profile.jpg" alt="Alan Jamlu Profile" class="img-fluid" />
-        </div>
-        <div class="about__experience">
-          <div class="exp-number">2+</div>
-          <div class="exp-text">Years Experience</div>
+    <div class="container">
+      <!-- LinkedIn Badge at the top -->
+      <div :ref="setRef" class="linkedin-badge-wrapper reveal">
+        <div class="linkedin-badge-card">
+          <div class="linkedin-badge-container">
+            <div class="badge-base LI-profile-badge" data-locale="en_US" data-size="medium" data-theme="light" data-type="VERTICAL" data-vanity="paulinus-alan-sanjaya-jamlu" data-version="v1"><a class="badge-base__link LI-simple-link" href="https://id.linkedin.com/in/paulinus-alan-sanjaya-jamlu?trk=profile-badge">Paulinus Alan Sanjaya Jamlu</a></div>
+          </div>
         </div>
       </div>
-      <div class="about__content">
-        <h2 :ref="setRef" class="section-title text-gradient reveal stagger-1">About Me</h2>
-        <p :ref="setRef" class="about__description reveal stagger-2">
-          I'm a Web Developer with a passion for building clean, efficient, and user-friendly web solutions using <span class="underline">Nuxt.js</span> and <span class="underline">Vue.js</span>. My journey in tech is driven by an obsession with <span class="highlight">Frontend Perfection</span>.
-        </p>
-        <div class="about__stats">
-          <div :ref="setRef" class="stat-item stat-item--lavender reveal reveal-scale stagger-3">
-            <span class="stat-label">Clients</span>
-            <span class="stat-value">5+</span>
+
+      <!-- About Me grid -->
+      <div class="about__grid">
+        <div :ref="setRef" class="about__image-container reveal reveal-left">
+          <div class="about__image">
+            <img src="../public/profile.jpg" alt="Alan Jamlu Profile" class="img-fluid" />
           </div>
-          <div :ref="setRef" class="stat-item stat-item--orange reveal reveal-scale stagger-4">
-            <span class="stat-label">Projects</span>
-            <span class="stat-value">12+</span>
+          <div class="about__experience">
+            <div class="exp-number">2+</div>
+            <div class="exp-text">Years Experience</div>
+          </div>
+        </div>
+        <div class="about__content">
+          <h2 :ref="setRef" class="section-title text-gradient reveal stagger-1">About Me</h2>
+          <p :ref="setRef" class="about__description reveal stagger-2">
+            I'm a Web Developer with a passion for building clean, efficient, and user-friendly web solutions using <span class="underline">Nuxt.js</span> and <span class="underline">Vue.js</span>. My journey in tech is driven by an obsession with <span class="highlight">Frontend Perfection</span>.
+          </p>
+          <div class="about__stats">
+            <div :ref="setRef" class="stat-item stat-item--lavender reveal reveal-scale stagger-3">
+              <span class="stat-label">Clients</span>
+              <span class="stat-value">5+</span>
+            </div>
+            <div :ref="setRef" class="stat-item stat-item--orange reveal reveal-scale stagger-4">
+              <span class="stat-label">Projects</span>
+              <span class="stat-value">12+</span>
+            </div>
           </div>
         </div>
       </div>
@@ -31,10 +43,65 @@
 </template>
 
 <script setup>
+import { onMounted, nextTick } from 'vue'
+
 const { setRef } = useRevealGroup()
+
+onMounted(() => {
+  // Re-initialize LinkedIn badge script after component mounts
+  // The script needs to be re-executed for the badge to render in SPA navigation
+  nextTick(() => {
+    const existingScript = document.querySelector('script[src*="platform.linkedin.com/badges"]')
+    if (existingScript) {
+      existingScript.remove()
+    }
+    // Remove any previously rendered badge iframes to force re-render
+    const badgeContainer = document.querySelector('.LI-profile-badge')
+    if (badgeContainer) {
+      const iframes = badgeContainer.querySelectorAll('iframe')
+      iframes.forEach(iframe => iframe.remove())
+      badgeContainer.classList.remove('LI-profile-badge--rendered')
+    }
+    const script = document.createElement('script')
+    script.src = 'https://platform.linkedin.com/badges/js/profile.js'
+    script.async = true
+    script.defer = true
+    script.type = 'text/javascript'
+    document.body.appendChild(script)
+  })
+})
 </script>
 
 <style scoped>
+/* LinkedIn Badge */
+.linkedin-badge-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3.5rem;
+}
+
+.linkedin-badge-card {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: var(--clay-radius);
+  box-shadow: var(--clay-shadow-out), var(--clay-shadow-in);
+  border: 1.5px solid rgba(0, 119, 181, 0.12);
+  padding: 1.5rem 2rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.linkedin-badge-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--clay-shadow-deep), var(--clay-shadow-in);
+  border-color: rgba(0, 119, 181, 0.25);
+}
+
+.linkedin-badge-container {
+  display: flex;
+  justify-content: center;
+  min-height: 250px;
+}
+
+/* About Grid */
 .about__grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -101,16 +168,16 @@ const { setRef } = useRevealGroup()
 }
 
 .section-title {
-  font-size: 3rem;
+  font-size: clamp(2.25rem, 4vw, 3rem);
   font-weight: 800;
   margin-bottom: 2rem;
 }
 
 .about__description {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   color: var(--text-secondary);
   margin-bottom: 1.5rem;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 .highlight {

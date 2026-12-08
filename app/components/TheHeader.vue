@@ -93,7 +93,7 @@ onUnmounted(() => {
 }
 
 .nav-link {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 500;
   color: var(--text-secondary);
   padding: 0.4rem 1rem;

@@ -58,7 +58,7 @@ const projects = [
 }
 
 .section-title {
-  font-size: 3rem;
+  font-size: clamp(2.25rem, 4vw, 3rem);
   font-weight: 800;
   margin-bottom: 1rem;
 }
@@ -150,7 +150,7 @@ const projects = [
 }
 
 .tag {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: #4b4b8b;
   background: var(--lavender-soft);
@@ -173,9 +173,9 @@ const projects = [
 }
 
 .project-card__description {
-  font-size: 1rem;
+  font-size: 1.025rem;
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 .btn-sm {

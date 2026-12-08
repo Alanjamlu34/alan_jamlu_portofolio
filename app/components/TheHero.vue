@@ -83,7 +83,7 @@
 }
 
 .hero__title {
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
   line-height: 1.1;
   font-weight: 800;
   margin-bottom: 1.5rem;
@@ -93,7 +93,8 @@
   font-size: clamp(1rem, 1.5vw, 1.15rem);
   color: var(--text-secondary);
   margin-bottom: 2.5rem;
-  line-height: 1.7;
+  line-height: 1.8;
+  max-width: 42rem;
 }
 
 .highlight {
@@ -130,7 +131,7 @@
 }
 
 .hero__image:hover {
-  transform: translateY(-8px) scale(1.02) rotate(0.5deg);
+  transform: translateY(-5px) scale(1.01) rotate(0.25deg);
   box-shadow: 18px 18px 35px rgba(0, 0, 0, 0.12), var(--clay-shadow-in);
   border-color: var(--mint);
 }
@@ -143,7 +144,7 @@
 }
 
 .hero__image:hover img {
-  transform: scale(1.06);
+  transform: scale(1.035);
 }
 
 @media (max-width: 992px) {
@@ -155,6 +156,11 @@
   
   .hero__content {
     text-align: center;
+  }
+
+  .hero__subtitle {
+    margin-left: auto;
+    margin-right: auto;
   }
   
   .hero__cta {

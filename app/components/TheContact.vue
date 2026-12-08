@@ -41,6 +41,7 @@
               <a href="https://github.com/Alanjamlu34" target="_blank" class="social-link">Github</a>
             </div>
           </div>
+
         </div>
       </div>
     </div>
@@ -118,7 +119,7 @@ const sendMessage = async () => {
 }
 
 .section-title {
-  font-size: 3rem;
+  font-size: clamp(2.25rem, 4vw, 3rem);
   font-weight: 800;
   margin-bottom: 1rem;
 }
@@ -152,15 +153,13 @@ const sendMessage = async () => {
 }
 
 .form-note {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
   margin-bottom: 0.5rem;
-  font-style: italic;
-  opacity: 0.8;
 }
 
 .success-message {
-  color: #34d399;
+  color: #137a55;
   font-size: 0.9rem;
   margin-top: 0.8rem;
   text-align: center;
@@ -168,7 +167,7 @@ const sendMessage = async () => {
 }
 
 .error-message {
-  color: #f87171;
+  color: #b42318;
   font-size: 0.9rem;
   margin-top: 0.8rem;
   text-align: center;
@@ -228,6 +227,8 @@ const sendMessage = async () => {
   background: var(--lavender-soft);
   border-color: rgba(230, 230, 250, 0.4);
 }
+
+
 
 .info-card:hover {
   transform: translateY(-6px) scale(1.02);

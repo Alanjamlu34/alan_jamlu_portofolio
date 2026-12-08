@@ -69,7 +69,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 
-const isOpen = ref(true)
+const isOpen = ref(false)
 const lang = ref('id')
 const username = ref('')
 const message = ref('')
@@ -250,9 +250,9 @@ const sendMessage = async () => {
 
 /* ── Description ── */
 .anon-popup__desc {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
-  line-height: 1.55;
+  line-height: 1.7;
   margin-bottom: 1.25rem;
 }
 
@@ -263,7 +263,7 @@ const sendMessage = async () => {
 
 .anon-field label {
   display: block;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 600;
   margin-bottom: 0.35rem;
   color: var(--text-primary);
@@ -302,18 +302,18 @@ const sendMessage = async () => {
 
 /* ── Feedback ── */
 .anon-feedback {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   margin-top: 0.75rem;
   text-align: center;
   font-weight: 600;
 }
 
 .anon-feedback--success {
-  color: #34d399;
+  color: #137a55;
 }
 
 .anon-feedback--error {
-  color: #f87171;
+  color: #b42318;
 }
 
 /* ── Slide Transition ── */

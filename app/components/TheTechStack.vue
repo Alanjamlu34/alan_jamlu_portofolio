@@ -41,7 +41,7 @@ const skills = [
 }
 
 .section-title {
-  font-size: 3rem;
+  font-size: clamp(2.25rem, 4vw, 3rem);
   font-weight: 800;
   margin-bottom: 1rem;
 }
@@ -124,10 +124,6 @@ const skills = [
 }
 
 @media (max-width: 768px) {
-  .section-title {
-    font-size: 2.5rem;
-  }
-
   .skills__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
