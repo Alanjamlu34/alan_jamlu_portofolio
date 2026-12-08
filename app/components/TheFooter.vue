@@ -8,16 +8,17 @@
       <div class="footer__socials">
         <a href="https://www.linkedin.com/in/paulinus-alan-sanjaya-jamlu/" target="_blank" class="social-pill" title="LinkedIn">LinkedIn</a>
         <a href="https://github.com/Alanjamlu34" target="_blank" class="social-pill" title="Github">Github</a>
+        <a href="https://letterboxd.com/tisian/" target="_blank" class="social-pill" title="Letterboxd">Letterboxd</a>
       </div>
     </div>
     <div :ref="setRef" class="container footer__note reveal stagger-1">
       <div class="important-note">
         <h3>Service Focus & Important Note</h3>
         <p>
-          I specialize exclusively in building <strong>one-page static web apps</strong> such as personal portfolios, simple business pages, and landing pages.
+          I build websites ranging from <strong>one-page static sites</strong> to small- and medium-sized full-stack web applications.
         </p>
         <p>
-          <em>Please note:</em> I do not offer full-stack development. Building and deploying full-stack apps requires significantly more resources and complex deployments. This falls outside my initial goal of delivering simple, affordable, and highly optimized websites.
+          <em>Please note:</em> I do not take on large-scale web applications. Their complexity and deployment needs fall outside my current scope.
         </p>
       </div>
     </div>

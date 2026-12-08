@@ -39,6 +39,7 @@
             <div class="social-grid">
               <a href="https://www.linkedin.com/in/paulinus-alan-sanjaya-jamlu/" target="_blank" class="social-link">LinkedIn</a>
               <a href="https://github.com/Alanjamlu34" target="_blank" class="social-link">Github</a>
+              <a href="https://letterboxd.com/tisian/" target="_blank" class="social-link">Letterboxd</a>
             </div>
           </div>
 
