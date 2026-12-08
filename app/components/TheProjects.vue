@@ -2,11 +2,14 @@
   <section id="projects" class="projects">
     <div class="container">
       <div class="section-header">
-        <h2 :ref="setRef" class="section-title text-gradient reveal">Featured Projects</h2>
-        <p :ref="setRef" class="section-subtitle reveal stagger-1">Real-world solutions I've developed from concept to deployment.</p>
+        <h2 :ref="setRef" class="comic-section-title comic-highlight-bar reveal">Featured Projects</h2>
+        <p :ref="setRef" class="section-subtitle reveal stagger-1">
+          Real-world solutions I've developed from concept to deployment.
+        </p>
       </div>
+
       <div class="projects__grid">
-        <div
+        <article
           v-for="(project, index) in projects"
           :key="project.id"
           :ref="setRef"
@@ -15,21 +18,23 @@
         >
           <div class="project-card__image">
             <img :src="project.image" :alt="project.title" />
-            <div class="project-card__overlay">
-              <div class="overlay-buttons">
-                <a :href="project.demo" target="_blank" class="btn btn-primary btn-sm">Live Demo</a>
-                <a :href="project.github" target="_blank" class="btn btn-secondary btn-sm">Github</a>
-              </div>
-            </div>
+            <span class="project-card__badge">PROJECT #0{{ project.id }}</span>
           </div>
+
           <div class="project-card__content">
             <div class="project-card__tags">
               <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
             </div>
+
             <h3 class="project-card__title">{{ project.title }}</h3>
             <p class="project-card__description">{{ project.description }}</p>
+
+            <div class="project-card__actions">
+              <a :href="project.demo" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo</a>
+              <a :href="project.github" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Github</a>
+            </div>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
@@ -54,89 +59,68 @@ const projects = [
 <style scoped>
 .section-header {
   text-align: center;
-  margin-bottom: 4rem;
-}
-
-.section-title {
-  font-size: clamp(2.25rem, 4vw, 3rem);
-  font-weight: 800;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .section-subtitle {
-  font-size: 1.15rem;
-  color: var(--text-secondary);
+  font-size: 0.9rem;
+  color: var(--comic-text-muted);
+  margin-top: 0.65rem;
 }
 
 .projects__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 2.5rem;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
 }
 
 .project-card {
-  border-radius: var(--clay-radius);
+  border-radius: var(--comic-radius);
   overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  height: 100%;
   display: flex;
   flex-direction: column;
-  background: white;
-  box-shadow: var(--clay-shadow-out), var(--clay-shadow-in);
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  background: #FFFFFF;
+  border: var(--comic-border);
+  box-shadow: var(--comic-shadow-lg);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .project-card:hover {
-  transform: translateY(-10px) scale(1.02) rotate(0.3deg);
-  box-shadow: var(--clay-shadow-deep), var(--clay-shadow-in);
-  border-color: var(--lavender);
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px var(--comic-ink);
 }
 
 .project-card__image {
   position: relative;
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--clay-radius) var(--clay-radius) 0 0;
+  border-bottom: var(--comic-border);
+  background: var(--comic-yellow-soft);
 }
 
 .project-card__image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: block;
 }
 
-.project-card:hover .project-card__image img {
-  transform: scale(1.08);
-}
-
-.project-card__overlay {
+.project-card__badge {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.project-card:hover .project-card__overlay {
-  opacity: 1;
-}
-
-.overlay-buttons {
-  display: flex;
-  gap: 1rem;
+  top: 0.5rem;
+  left: 0.5rem;
+  background: var(--comic-yellow);
+  color: var(--comic-ink);
+  font-family: var(--font-comic);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.5rem;
+  border: 2px solid var(--comic-ink);
+  box-shadow: 2px 2px 0px var(--comic-ink);
 }
 
 .project-card__content {
-  padding: 2rem;
+  padding: 1rem;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -144,73 +128,69 @@ const projects = [
 
 .project-card__tags {
   display: flex;
-  gap: 0.6rem;
-  margin-bottom: 1rem;
+  gap: 0.4rem;
+  margin-bottom: 0.65rem;
   flex-wrap: wrap;
 }
 
 .tag {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #4b4b8b;
-  background: var(--lavender-soft);
-  padding: 0.4rem 0.9rem;
-  border-radius: var(--clay-radius-pill);
-  border: 1px solid rgba(230, 230, 250, 0.5);
-  box-shadow: inset 2px 2px 5px rgba(255, 255, 255, 0.8), inset -2px -2px 5px rgba(0, 0, 0, 0.03);
-  transition: all 0.3s ease;
-}
-
-.tag:hover {
-  transform: scale(1.08);
-  background: var(--lavender);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--comic-ink);
+  background: var(--comic-cyan-soft);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--comic-ink);
+  box-shadow: 2px 2px 0px var(--comic-ink);
 }
 
 .project-card__title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 0.75rem;
+  font-family: var(--font-comic);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+  color: var(--comic-ink);
 }
 
 .project-card__description {
-  font-size: 1.025rem;
-  color: var(--text-secondary);
-  line-height: 1.75;
+  font-size: 0.875rem;
+  color: var(--comic-text-muted);
+  line-height: 1.55;
+  margin-bottom: 1rem;
+  flex: 1;
 }
 
-.btn-sm {
-  padding: 0.5rem 1.2rem;
-  font-size: 0.88rem;
+.project-card__actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
 }
 
-@media (max-width: 480px) {
+@media (min-width: 768px) {
   .section-header {
-    margin-bottom: 2rem;
-  }
-
-  .section-title {
-    font-size: 2rem;
+    margin-bottom: 2.5rem;
   }
 
   .section-subtitle {
-    font-size: 1rem;
+    font-size: 1.05rem;
   }
 
   .projects__grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.75rem;
   }
 
   .project-card__content {
-    padding: 1.25rem;
+    padding: 1.35rem;
   }
 
   .project-card__title {
-    font-size: 1.25rem;
+    font-size: 1.65rem;
   }
 
   .project-card__description {
-    font-size: 1rem;
+    font-size: 0.98rem;
   }
 }
 </style>

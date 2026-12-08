@@ -1,6 +1,6 @@
 <template>
   <div class="anon-popup-wrapper">
-    <!-- Floating trigger button -->
+    <!-- Compact Floating Comic Trigger Button -->
     <button
       class="anon-trigger"
       :class="{ 'anon-trigger--open': isOpen }"
@@ -11,10 +11,9 @@
       <span class="anon-trigger__label">{{ t.triggerLabel }}</span>
     </button>
 
-    <!-- Popup panel -->
+    <!-- Popup Panel -->
     <Transition name="anon-slide">
       <div v-if="isOpen" class="anon-popup">
-        <!-- Header with language toggle -->
         <div class="anon-popup__header">
           <h3 class="anon-popup__title">{{ t.title }}</h3>
           <button
@@ -48,7 +47,7 @@
             <textarea
               v-model="message"
               id="anon-message"
-              rows="4"
+              rows="3"
               :placeholder="t.messagePlaceholder"
               required
             ></textarea>
@@ -114,7 +113,6 @@ const t = computed(() => translations[lang.value])
 
 const togglePopup = () => {
   isOpen.value = !isOpen.value
-  // Clear feedback when toggling
   successMsg.value = ''
   errorMsg.value = ''
 }
@@ -150,74 +148,75 @@ const sendMessage = async () => {
 </script>
 
 <style scoped>
-/* ── Trigger Button ── */
+/* ── Compact Trigger Button ── */
 .anon-trigger {
   position: fixed;
-  bottom: 1.5rem;
-  left: 1.5rem;
+  bottom: 0.85rem;
+  left: 0.85rem;
   z-index: 1000;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.4rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
-  border-radius: var(--clay-radius-pill);
-  background: var(--gradient-main);
-  color: var(--text-primary);
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.88rem;
+  gap: 0.35rem;
+  padding: 0.45rem 0.8rem;
+  border: 2.5px solid var(--comic-ink);
+  border-radius: var(--comic-radius-pill);
+  background: var(--comic-yellow);
+  color: var(--comic-ink);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.78rem;
   cursor: pointer;
-  box-shadow: var(--clay-shadow-out), var(--clay-shadow-in);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: var(--comic-shadow-sm);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
 }
 
 .anon-trigger:hover {
-  transform: translateY(-4px) scale(1.06);
-  box-shadow: var(--clay-shadow-deep), var(--clay-shadow-in);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--comic-shadow);
+}
+
+.anon-trigger:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--comic-ink);
 }
 
 .anon-trigger--open {
-  background: var(--lavender-soft);
-  box-shadow: var(--clay-shadow-out);
+  background: var(--comic-cyan);
 }
 
 .anon-trigger__icon {
-  font-size: 1.15rem;
+  font-size: 0.95rem;
   line-height: 1;
 }
 
 /* ── Popup Panel ── */
 .anon-popup {
   position: fixed;
-  bottom: 5rem;
-  left: 1.5rem;
+  bottom: 3.6rem;
+  left: 0.85rem;
+  right: 0.85rem;
   z-index: 999;
-  width: 370px;
-  max-height: 80vh;
+  max-height: calc(100vh - 5rem);
   overflow-y: auto;
-  padding: 1.75rem;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
-  border-radius: var(--clay-radius);
-  box-shadow: var(--clay-shadow-deep), var(--clay-shadow-in);
+  padding: 1rem;
+  background: var(--comic-paper);
+  border: var(--comic-border);
+  border-radius: var(--comic-radius);
+  box-shadow: var(--comic-shadow-lg);
 }
 
-/* ── Header ── */
 .anon-popup__header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
 .anon-popup__title {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  font-family: var(--font-comic);
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  color: var(--comic-ink);
   margin: 0;
 }
 
@@ -226,138 +225,119 @@ const sendMessage = async () => {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
-  padding: 0.35rem 0.75rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.6);
-  border-radius: var(--clay-radius-pill);
-  background: var(--lavender-soft);
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.78rem;
-  color: var(--text-secondary);
+  padding: 0.25rem 0.55rem;
+  border: 2px solid var(--comic-ink);
+  border-radius: 6px;
+  background: #FFFFFF;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.72rem;
+  color: var(--comic-text-muted);
   cursor: pointer;
-  box-shadow: inset 3px 3px 6px rgba(255, 255, 255, 0.8), inset -3px -3px 6px rgba(0, 0, 0, 0.04);
-  transition: all 0.3s ease;
+  box-shadow: 2px 2px 0px var(--comic-ink);
 }
 
 .lang-toggle span.active {
-  color: var(--accent-primary);
-  font-weight: 700;
+  color: var(--comic-ink);
+  background: var(--comic-yellow);
+  padding: 0 0.2rem;
+  border-radius: 3px;
 }
 
 .lang-toggle__divider {
   opacity: 0.4;
 }
 
-/* ── Description ── */
 .anon-popup__desc {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--comic-text-muted);
+  line-height: 1.45;
+  margin: 0 0 0.85rem;
 }
 
-/* ── Form Fields ── */
 .anon-field {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .anon-field label {
   display: block;
-  font-size: 0.875rem;
-  font-weight: 600;
-  margin-bottom: 0.35rem;
-  color: var(--text-primary);
+  font-family: var(--font-comic);
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+  color: var(--comic-ink);
 }
 
 .anon-field input,
 .anon-field textarea {
   width: 100%;
-  padding: 0.8rem 1rem;
+  padding: 0.55rem 0.75rem;
   font-family: var(--font-body);
-  font-size: 0.9rem;
-  color: var(--text-primary);
-  background: var(--bg-primary);
-  border: 1.5px solid rgba(255, 255, 255, 0.6);
-  border-radius: var(--clay-radius-sm);
-  box-shadow: inset 5px 5px 12px rgba(0, 0, 0, 0.04), inset -5px -5px 12px rgba(255, 255, 255, 0.9);
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-size: 0.85rem;
+  color: var(--comic-ink);
+  background: #FFFFFF;
+  border: 2px solid var(--comic-ink);
+  border-radius: 6px;
+  box-shadow: 2px 2px 0px var(--comic-ink);
   resize: vertical;
 }
 
 .anon-field input:focus,
 .anon-field textarea:focus {
   outline: none;
-  border-color: var(--mint);
-  background: white;
-  box-shadow: inset 6px 6px 14px rgba(0, 0, 0, 0.05), inset -6px -6px 14px rgba(255, 255, 255, 1);
-  transform: scale(1.01);
+  background: var(--comic-yellow-soft);
 }
 
-/* ── Submit Button ── */
 .anon-submit {
   width: 100%;
-  margin-top: 0.25rem;
-  font-size: 0.92rem;
+  margin-top: 0.2rem;
 }
 
-/* ── Feedback ── */
 .anon-feedback {
-  font-size: 0.9rem;
-  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  margin-top: 0.65rem;
   text-align: center;
-  font-weight: 600;
+  font-weight: 700;
+  padding: 0.4rem 0.6rem;
+  border: 2px solid var(--comic-ink);
+  border-radius: 6px;
 }
 
 .anon-feedback--success {
-  color: #137a55;
+  color: #065F46;
+  background: #D1FAE5;
 }
 
 .anon-feedback--error {
-  color: #b42318;
+  color: #991B1B;
+  background: #FEE2E2;
 }
 
-/* ── Slide Transition ── */
 .anon-slide-enter-active,
 .anon-slide-leave-active {
-  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .anon-slide-enter-from,
 .anon-slide-leave-to {
   opacity: 0;
-  transform: translateY(20px) scale(0.95);
+  transform: translateY(12px) scale(0.97);
 }
 
-/* ── Mobile ── */
-@media (max-width: 480px) {
-  .anon-trigger__label {
-    display: none;
-  }
-
+@media (min-width: 768px) {
   .anon-trigger {
-    padding: 0.65rem;
-    border-radius: 50%;
-  }
-
-  .anon-trigger__icon {
-    font-size: 1.3rem;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    padding: 0.55rem 1rem;
+    font-size: 0.85rem;
   }
 
   .anon-popup {
-    left: 1rem;
-    right: 1rem;
-    width: auto;
     bottom: 4.5rem;
-    max-height: calc(100vh - 5.5rem);
+    left: 1.25rem;
+    right: auto;
+    width: 350px;
     padding: 1.25rem;
-  }
-
-  .anon-popup__title {
-    font-size: 1.05rem;
-  }
-
-  .anon-field textarea {
-    min-height: 5rem;
   }
 }
 </style>

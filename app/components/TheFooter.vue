@@ -2,18 +2,22 @@
   <footer class="footer">
     <div :ref="setRef" class="container footer__content reveal">
       <div class="footer__brand">
-        <h2 class="text-gradient">Alan Jamlu</h2>
+        <h2 class="footer__logo">Alan Jamlu</h2>
         <p>I build solutions that solve business problems and provide delightful user experiences.</p>
       </div>
+
       <div class="footer__socials">
-        <a href="https://www.linkedin.com/in/paulinus-alan-sanjaya-jamlu/" target="_blank" class="social-pill" title="LinkedIn">LinkedIn</a>
-        <a href="https://github.com/Alanjamlu34" target="_blank" class="social-pill" title="Github">Github</a>
-        <a href="https://letterboxd.com/tisian/" target="_blank" class="social-pill" title="Letterboxd">Letterboxd</a>
+        <a href="https://www.linkedin.com/in/paulinus-alan-sanjaya-jamlu/" target="_blank" rel="noopener" class="social-pill" title="LinkedIn">LinkedIn</a>
+        <a href="https://github.com/Alanjamlu34" target="_blank" rel="noopener" class="social-pill" title="Github">Github</a>
+        <a href="https://letterboxd.com/tisian/" target="_blank" rel="noopener" class="social-pill" title="Letterboxd">Letterboxd</a>
       </div>
     </div>
+
+    <!-- Comic Book "Editor's Note" Box -->
     <div :ref="setRef" class="container footer__note reveal stagger-1">
-      <div class="important-note">
-        <h3>Service Focus & Important Note</h3>
+      <div class="editors-note">
+        <div class="editors-note__badge">EDITOR'S NOTE!</div>
+        <h3 class="editors-note__title">Service Focus &amp; Important Note</h3>
         <p>
           I build websites ranging from <strong>one-page static sites</strong> to small- and medium-sized full-stack web applications.
         </p>
@@ -22,6 +26,7 @@
         </p>
       </div>
     </div>
+
     <div :ref="setRef" class="footer__bottom container reveal stagger-2">
       <p>&copy; 2026 Alan Jamlu. All rights reserved.</p>
       <div class="footer__links">
@@ -38,175 +43,176 @@ const { setRef } = useRevealGroup()
 
 <style scoped>
 .footer {
-  padding: 6rem 0 3rem;
-  background: linear-gradient(180deg, var(--bg-primary), rgba(230, 230, 250, 0.2));
-  border-top: none;
+  padding: 2.25rem 0 4.5rem;
+  background: var(--comic-paper-alt);
+  border-top: var(--comic-border);
   position: relative;
 }
 
 .footer__content {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  margin-bottom: 4rem;
+  text-align: center;
+  gap: 1.15rem;
+  margin-bottom: 1.5rem;
 }
 
 .footer__brand {
-  max-width: 400px;
+  max-width: 420px;
 }
 
-.footer__brand h2 {
-  font-size: 2rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
+.footer__logo {
+  font-family: var(--font-comic);
+  font-size: 1.65rem;
+  letter-spacing: 0.05em;
+  display: inline-block;
+  background: var(--comic-yellow);
+  border: 2px solid var(--comic-ink);
+  box-shadow: 3px 3px 0px var(--comic-ink);
+  padding: 0.15rem 0.65rem;
+  margin-bottom: 0.65rem;
+  transform: rotate(-1deg);
 }
 
 .footer__brand p {
-  color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.7;
+  color: var(--comic-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  margin: 0;
 }
 
 .footer__socials {
   display: flex;
-  gap: 1rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .social-pill {
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  padding: 0.6rem 1.3rem;
-  border-radius: var(--clay-radius-pill);
-  background: white;
-  box-shadow: var(--clay-shadow-out), var(--clay-shadow-in);
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: var(--comic-ink);
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: #FFFFFF;
+  border: 2px solid var(--comic-ink);
+  box-shadow: 2px 2px 0px var(--comic-ink);
 }
 
 .social-pill:hover {
-  transform: translateY(-4px) scale(1.06);
-  color: var(--accent-primary);
-  box-shadow: var(--clay-shadow-deep), var(--clay-shadow-in);
-  background: var(--lavender-soft);
+  background: var(--comic-cyan);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--comic-ink);
 }
 
+/* ── Editor's Note Comic Caption Box ── */
 .footer__note {
-  margin-bottom: 3rem;
+  margin-bottom: 1.5rem;
 }
 
-.important-note {
-  padding: 2rem 2.5rem;
-  border-radius: var(--clay-radius);
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
-  box-shadow: var(--clay-shadow-deep), var(--clay-shadow-in);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  max-width: 800px;
+.editors-note {
+  position: relative;
+  max-width: 720px;
   margin: 0 auto;
+  padding: 1.35rem 1rem 1rem;
+  background: #FFFFFF;
+  border: var(--comic-border);
+  border-radius: var(--comic-radius-sm);
+  box-shadow: var(--comic-shadow);
 }
 
-.important-note:hover {
-  transform: translateY(-4px) scale(1.01);
-  box-shadow: 20px 20px 45px rgba(0, 0, 0, 0.1), var(--clay-shadow-in);
+.editors-note__badge {
+  position: absolute;
+  top: -0.75rem;
+  left: 0.85rem;
+  background: var(--comic-yellow);
+  color: var(--comic-ink);
+  font-family: var(--font-comic);
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  padding: 0.12rem 0.6rem;
+  border: 2px solid var(--comic-ink);
+  box-shadow: 2px 2px 0px var(--comic-ink);
+  transform: rotate(-1.5deg);
 }
 
-.important-note h3 {
-  font-size: 1.1rem;
-  color: var(--accent-primary);
-  margin-bottom: 0.75rem;
+.editors-note__title {
+  font-family: var(--font-comic-note);
+  font-size: 0.98rem;
   font-weight: 700;
+  color: var(--comic-ink);
+  margin: 0 0 0.4rem;
 }
 
-.important-note p {
-  color: var(--text-secondary);
-  font-size: 0.92rem;
-  margin-bottom: 0.5rem;
-  line-height: 1.6;
+.editors-note p {
+  font-family: var(--font-comic-note);
+  color: var(--comic-text-muted);
+  font-size: 0.85rem;
+  margin: 0 0 0.4rem;
+  line-height: 1.45;
 }
 
-.important-note p:last-child {
+.editors-note p:last-child {
   margin-bottom: 0;
 }
 
 .footer__bottom {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 3rem;
-  border-top: 1.5px solid rgba(255, 255, 255, 0.5);
-  color: var(--text-secondary);
-  font-size: 0.9rem;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: center;
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--comic-ink);
+  color: var(--comic-text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.footer__bottom p {
+  margin: 0;
 }
 
 .footer__links {
   display: flex;
-  gap: 2rem;
-}
-
-.footer__links a {
-  color: var(--text-secondary);
-  transition: color 0.3s ease;
+  justify-content: center;
+  gap: 1.25rem;
 }
 
 .footer__links a:hover {
-  color: var(--accent-primary);
+  color: var(--comic-ink);
+  text-decoration: underline;
 }
 
-@media (max-width: 768px) {
-  .footer__content {
-    flex-direction: column;
-    text-align: center;
-    gap: 3rem;
-  }
-  
-  .footer__bottom {
-    flex-direction: column;
-    gap: 1.5rem;
-    text-align: center;
-  }
-}
-
-@media (max-width: 480px) {
+@media (min-width: 768px) {
   .footer {
-    padding: 3rem 0 2rem;
+    padding: 3.5rem 0 2.5rem;
   }
 
   .footer__content {
-    gap: 1.5rem;
-    margin-bottom: 2rem;
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    margin-bottom: 2.25rem;
   }
 
-  .footer__brand h2 {
-    font-size: 1.75rem;
+  .editors-note {
+    padding: 1.6rem 1.5rem 1.25rem;
   }
 
-  .footer__socials {
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    justify-content: center;
+  .editors-note__title {
+    font-size: 1.1rem;
   }
 
-  .social-pill {
-    padding: 0.5rem 0.9rem;
-  }
-
-  .important-note {
-    padding: 1.25rem;
-  }
-
-  .footer__note {
-    margin-bottom: 2rem;
+  .editors-note p {
+    font-size: 0.94rem;
   }
 
   .footer__bottom {
-    padding-top: 2rem;
-  }
-
-  .footer__links {
-    gap: 1rem;
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    padding-top: 1.5rem;
   }
 }
 </style>

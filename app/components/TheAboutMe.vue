@@ -1,10 +1,9 @@
 <template>
   <section id="about" class="about">
     <div class="container">
-      <!-- About Me grid -->
       <div class="about__grid">
         <div :ref="setRef" class="about__image-container reveal reveal-left">
-          <div class="about__image">
+          <div class="about__image comic-panel">
             <img src="../public/profile.jpg" alt="Alan Jamlu Profile" class="img-fluid" />
           </div>
           <div class="about__experience">
@@ -12,19 +11,24 @@
             <div class="exp-text">Years Experience</div>
           </div>
         </div>
+
         <div class="about__content">
-          <h2 :ref="setRef" class="section-title text-gradient reveal stagger-1">About Me</h2>
+          <h2 :ref="setRef" class="comic-section-title comic-highlight-bar reveal stagger-1">About Me</h2>
           <p :ref="setRef" class="about__description reveal stagger-2">
-            I'm a Web Developer with a passion for building clean, efficient, and user-friendly web solutions using <span class="underline">Nuxt.js</span> and <span class="underline">Vue.js</span>. My journey in tech is driven by an obsession with <span class="highlight">Frontend Perfection</span>.
+            I'm a Web Developer with a passion for building clean, efficient, and user-friendly web solutions using
+            <span class="underline-comic">Nuxt.js</span> and <span class="underline-comic">Vue.js</span>.
+            My journey in tech is driven by an obsession with <span class="highlight">Frontend Perfection</span>.
           </p>
+
+          <!-- Stats united in 1 compact row grid -->
           <div class="about__stats">
-            <div :ref="setRef" class="stat-item stat-item--lavender reveal reveal-scale stagger-3">
-              <span class="stat-label">Clients</span>
+            <div :ref="setRef" class="stat-item stat-item--yellow reveal reveal-scale stagger-3">
               <span class="stat-value">5+</span>
+              <span class="stat-label">Clients</span>
             </div>
-            <div :ref="setRef" class="stat-item stat-item--orange reveal reveal-scale stagger-4">
-              <span class="stat-label">Projects</span>
+            <div :ref="setRef" class="stat-item stat-item--cyan reveal reveal-scale stagger-4">
               <span class="stat-value">12+</span>
+              <span class="stat-label">Projects</span>
             </div>
           </div>
         </div>
@@ -38,31 +42,27 @@ const { setRef } = useRevealGroup()
 </script>
 
 <style scoped>
-/* About Grid */
 .about__grid {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 4rem;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
   align-items: center;
 }
 
 .about__image-container {
   position: relative;
+  max-width: 240px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 .about__image {
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: var(--clay-radius);
-  box-shadow: var(--clay-shadow-deep), var(--clay-shadow-in);
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.about__image:hover {
-  transform: translateY(-10px) scale(1.02) rotate(-0.5deg);
-  box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.12), var(--clay-shadow-in);
-  border-color: var(--lavender);
+  border-radius: var(--comic-radius);
+  border: var(--comic-border);
+  box-shadow: var(--comic-shadow-lg);
+  background: #FFFFFF;
 }
 
 .about__image img {
@@ -74,146 +74,144 @@ const { setRef } = useRevealGroup()
 
 .about__experience {
   position: absolute;
-  bottom: -2rem;
-  right: -1rem;
-  padding: 1.5rem 2rem;
-  background: var(--mint-soft);
-  border-radius: var(--clay-radius);
-  box-shadow: var(--clay-shadow-out), var(--clay-shadow-in);
-  border: 1.5px solid rgba(126, 249, 255, 0.3);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.about__experience:hover {
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: var(--clay-shadow-deep), var(--clay-shadow-in);
+  bottom: -0.75rem;
+  right: -0.5rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--comic-yellow);
+  border: 2.5px solid var(--comic-ink);
+  border-radius: var(--comic-radius-sm);
+  box-shadow: var(--comic-shadow);
+  transform: rotate(2deg);
+  text-align: center;
 }
 
 .exp-number {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: #0b4f52;
+  font-family: var(--font-comic);
+  font-size: 1.5rem;
+  color: var(--comic-ink);
   line-height: 1;
 }
 
 .exp-text {
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #0b4f52;
+  letter-spacing: 0.04em;
+  color: var(--comic-ink);
 }
 
-.section-title {
-  font-size: clamp(2.25rem, 4vw, 3rem);
-  font-weight: 800;
-  margin-bottom: 2rem;
+.about__content {
+  text-align: left;
 }
 
 .about__description {
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  margin-bottom: 1.5rem;
-  line-height: 1.8;
+  font-size: 0.9rem; /* 14.4px on mobile */
+  color: var(--comic-text-muted);
+  margin-top: 1rem;
+  margin-bottom: 1.15rem;
+  line-height: 1.6;
 }
 
 .highlight {
-  color: var(--text-primary);
+  color: var(--comic-ink);
+  font-weight: 800;
+}
+
+.underline-comic {
   font-weight: 700;
+  color: var(--comic-ink);
+  background: var(--comic-cyan-soft);
+  padding: 0 0.25rem;
+  border-bottom: 2px solid var(--comic-ink);
 }
 
-.underline {
-  border-bottom: 2.5px solid var(--accent-primary);
-  display: inline-block;
-  padding-bottom: 1px;
-}
-
+/* 1-row 2-column stats grid */
 .about__stats {
-  display: flex;
-  gap: 1.5rem;
-  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
 }
 
 .stat-item {
-  padding: 1.25rem 1.75rem;
-  border-radius: var(--clay-radius-sm);
-  flex: 1;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--comic-radius-sm);
+  border: var(--comic-border);
+  box-shadow: var(--comic-shadow);
   text-align: center;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  box-shadow: var(--clay-shadow-out), var(--clay-shadow-in);
-  border: 1.5px solid transparent;
-}
-
-.stat-item--lavender {
-  background: var(--lavender-soft);
-  border-color: rgba(230, 230, 250, 0.5);
-}
-
-.stat-item--orange {
-  background: var(--orange-soft);
-  border-color: rgba(255, 179, 71, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .stat-item:hover {
-  transform: translateY(-6px) scale(1.06);
-  box-shadow: var(--clay-shadow-deep), var(--clay-shadow-in);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--comic-shadow-lg);
 }
 
-.stat-label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  margin-bottom: 0.3rem;
-  letter-spacing: 0.5px;
+.stat-item--yellow {
+  background: var(--comic-yellow-soft);
+}
+
+.stat-item--cyan {
+  background: var(--comic-cyan-soft);
 }
 
 .stat-value {
-  font-size: 1.6rem;
+  font-family: var(--font-comic);
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--comic-ink);
+  margin-bottom: 0.15rem;
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
   font-weight: 800;
-  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--comic-ink);
 }
 
-.stat-item--lavender .stat-label,
-.stat-item--lavender .stat-value { color: #4b4b8b; }
-
-.stat-item--orange .stat-label,
-.stat-item--orange .stat-value { color: #7b4300; }
-
-@media (max-width: 992px) {
+@media (min-width: 768px) {
   .about__grid {
-    grid-template-columns: 1fr;
-    gap: 4rem;
+    grid-template-columns: 0.9fr 1.2fr;
+    gap: 3rem;
   }
-}
 
-@media (max-width: 480px) {
-  .about__grid {
-    gap: 2.5rem;
+  .about__image-container {
+    max-width: 340px;
   }
 
   .about__experience {
     bottom: -1rem;
-    right: -0.5rem;
-    padding: 1rem 1.25rem;
+    right: -1rem;
+    padding: 0.85rem 1.25rem;
   }
 
   .exp-number {
-    font-size: 2rem;
+    font-size: 2.1rem;
+  }
+
+  .exp-text {
+    font-size: 0.72rem;
   }
 
   .about__description {
-    font-size: 1rem;
-  }
-
-  .about__stats {
-    gap: 0.75rem;
-    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    margin-top: 1.25rem;
+    margin-bottom: 1.5rem;
   }
 
   .stat-item {
-    padding: 1rem 0.75rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .stat-value {
+    font-size: 2rem;
   }
 }
 </style>

@@ -2,47 +2,69 @@
   <section id="contact" class="contact">
     <div class="container container--small">
       <div :ref="setRef" class="section-header reveal">
-        <h2 class="section-title text-gradient">Let's Collaborate</h2>
-        <p class="section-subtitle">Interested in working together? Send me a message and let's discuss your vision.</p>
+        <h2 class="comic-section-title comic-highlight-bar">Let's Collaborate</h2>
+        <p class="section-subtitle">
+          Interested in working together? Send me a message and let's discuss your vision.
+        </p>
       </div>
-      <div :ref="setRef" class="contact__grid reveal stagger-1">
+
+      <div :ref="setRef" class="contact__grid comic-panel reveal stagger-1">
         <div class="contact-left-col">
           <form @submit.prevent="sendMessage" class="contact__form">
             <div class="form-group">
               <label for="username">Username</label>
-              <p class="form-note">Your username does not have to be your real name, but it is good to know who sent me a message!</p>
-              <input v-model="formUsername" type="text" id="username" placeholder="Anonymous" required maxlength="50" />
+              <p class="form-note">
+                Your username does not have to be your real name, but it is good to know who sent me a message!
+              </p>
+              <input
+                v-model="formUsername"
+                type="text"
+                id="username"
+                placeholder="Anonymous"
+                required
+                maxlength="50"
+              />
             </div>
+
             <div class="form-group">
               <label for="message">Message</label>
-              <textarea v-model="formMessage" id="message" rows="5" placeholder="send me an anonimous message, thought, question, or anything you want to share with me." required></textarea>
+              <textarea
+                v-model="formMessage"
+                id="message"
+                rows="4"
+                placeholder="send me an anonimous message, thought, question, or anything you want to share with me."
+                required
+              ></textarea>
             </div>
+
             <button type="submit" :disabled="sending" class="btn btn-primary btn-full">
               {{ sending ? 'Sending...' : 'Send Message' }}
             </button>
+
             <p v-if="successMsg" class="success-message">{{ successMsg }}</p>
             <p v-if="errorMsg" class="error-message">{{ errorMsg }}</p>
           </form>
         </div>
+
         <div class="contact__info">
-          <div :ref="setRef" class="info-card info-card--mint reveal reveal-right stagger-2">
+          <div :ref="setRef" class="info-card info-card--yellow reveal reveal-right stagger-2">
             <h3>Direct Contact</h3>
             <div class="contact-item">
               <span>alanjamlu34@gmail.com</span>
             </div>
-            <a href="https://wa.me/6281338827474" target="_blank" class="btn-whatsapp">
+            <a href="https://wa.me/6281338827474" target="_blank" rel="noopener" class="btn btn-whatsapp">
               WhatsApp Me
             </a>
           </div>
-          <div :ref="setRef" class="info-card info-card--lavender reveal reveal-right stagger-3">
+
+          <div :ref="setRef" class="info-card info-card--cyan reveal reveal-right stagger-3">
             <h3>Social Profiles</h3>
             <div class="social-grid">
-              <a href="https://www.linkedin.com/in/paulinus-alan-sanjaya-jamlu/" target="_blank" class="social-link">LinkedIn</a>
-              <a href="https://github.com/Alanjamlu34" target="_blank" class="social-link">Github</a>
-              <a href="https://letterboxd.com/tisian/" target="_blank" class="social-link">Letterboxd</a>
+              <a href="https://www.linkedin.com/in/paulinus-alan-sanjaya-jamlu/" target="_blank" rel="noopener" class="social-link">LinkedIn</a>
+              <a href="https://github.com/Alanjamlu34" target="_blank" rel="noopener" class="social-link">Github</a>
+              <a href="https://letterboxd.com/tisian/" target="_blank" rel="noopener" class="social-link">Letterboxd</a>
             </div>
           </div>
-
         </div>
       </div>
     </div>
@@ -84,7 +106,7 @@ const sendMessage = async () => {
   sending.value = true
   successMsg.value = ''
   errorMsg.value = ''
-  
+
   try {
     await $fetch('/api/chat', {
       method: 'POST',
@@ -96,9 +118,8 @@ const sendMessage = async () => {
     successMsg.value = 'Message sent successfully!'
     formUsername.value = ''
     formMessage.value = ''
-    setTimeout(() => successMsg.value = '', 5000)
-    
-    // Refresh recent messages
+    setTimeout(() => (successMsg.value = ''), 5000)
+
     await fetchRecentMessages()
   } catch (error) {
     console.error('Failed to send message:', error)
@@ -111,244 +132,186 @@ const sendMessage = async () => {
 
 <style scoped>
 .container--small {
-  max-width: 900px;
+  max-width: 920px;
 }
 
 .section-header {
   text-align: center;
-  margin-bottom: 3rem;
-}
-
-.section-title {
-  font-size: clamp(2.25rem, 4vw, 3rem);
-  font-weight: 800;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .section-subtitle {
-  font-size: 1.15rem;
-  color: var(--text-secondary);
+  font-size: 0.9rem;
+  color: var(--comic-text-muted);
+  margin-top: 0.65rem;
 }
 
 .contact__grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  padding: 2.5rem;
-  gap: 2.5rem;
-  background: white;
-  border-radius: var(--clay-radius);
-  box-shadow: var(--clay-shadow-deep), var(--clay-shadow-in);
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  grid-template-columns: 1fr;
+  padding: 1rem;
+  gap: 1.25rem;
+  background: #FFFFFF;
 }
 
 .form-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.9rem;
 }
 
 .form-group label {
   display: block;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-  color: var(--text-primary);
+  font-family: var(--font-comic);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.2rem;
+  color: var(--comic-ink);
 }
 
 .form-note {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  margin-bottom: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--comic-text-muted);
+  margin: 0 0 0.45rem;
+  line-height: 1.4;
 }
 
-.success-message {
-  color: #137a55;
-  font-size: 0.9rem;
-  margin-top: 0.8rem;
-  text-align: center;
-  font-weight: 600;
-}
-
-.error-message {
-  color: #b42318;
-  font-size: 0.9rem;
-  margin-top: 0.8rem;
-  text-align: center;
-  font-weight: 600;
-}
-
-.contact-left-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.form-group input, .form-group textarea {
+.form-group input,
+.form-group textarea {
   width: 100%;
-  padding: 1rem 1.25rem;
-  background: var(--bg-primary);
-  border: 1.5px solid rgba(255, 255, 255, 0.6);
-  border-radius: var(--clay-radius-sm);
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 1rem;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  box-shadow: inset 5px 5px 12px rgba(0, 0, 0, 0.04), inset -5px -5px 12px rgba(255, 255, 255, 0.9);
+  padding: 0.65rem 0.85rem;
+  background: var(--comic-paper);
+  border: 2px solid var(--comic-ink);
+  border-radius: var(--comic-radius-sm);
+  color: var(--comic-ink);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  box-shadow: 2px 2px 0px var(--comic-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
 }
 
-.form-group input:focus, .form-group textarea:focus {
+.form-group input:focus,
+.form-group textarea:focus {
   outline: none;
-  border-color: var(--mint);
-  background: white;
-  box-shadow: inset 6px 6px 14px rgba(0, 0, 0, 0.05), inset -6px -6px 14px rgba(255, 255, 255, 1);
-  transform: scale(1.01);
+  background: #FFFFFF;
+  box-shadow: 4px 4px 0px var(--comic-ink);
+  transform: translate(-1px, -1px);
 }
 
 .btn-full {
   width: 100%;
 }
 
-.contact__info {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.info-card {
-  padding: 1.75rem;
-  border-radius: var(--clay-radius-sm);
-  box-shadow: var(--clay-shadow-out), var(--clay-shadow-in);
-  border: 1.5px solid transparent;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.info-card--mint {
-  background: var(--mint-soft);
-  border-color: rgba(126, 249, 255, 0.25);
-}
-
-.info-card--lavender {
-  background: var(--lavender-soft);
-  border-color: rgba(230, 230, 250, 0.4);
-}
-
-
-
-.info-card:hover {
-  transform: translateY(-6px) scale(1.02);
-  box-shadow: var(--clay-shadow-deep), var(--clay-shadow-in);
-}
-
-.info-card h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.75rem;
-  color: var(--text-primary);
+.success-message {
+  color: #065F46;
+  background: #D1FAE5;
+  border: 2px solid var(--comic-ink);
+  border-radius: 6px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.82rem;
+  margin-top: 0.75rem;
+  text-align: center;
   font-weight: 700;
 }
 
-.contact-item {
+.error-message {
+  color: #991B1B;
+  background: #FEE2E2;
+  border: 2px solid var(--comic-ink);
+  border-radius: 6px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.82rem;
+  margin-top: 0.75rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.contact__info {
   display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  margin-bottom: 1rem;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.info-card {
+  padding: 1rem;
+  border-radius: var(--comic-radius-sm);
+  border: var(--comic-border);
+  box-shadow: var(--comic-shadow);
+}
+
+.info-card--yellow {
+  background: var(--comic-yellow-soft);
+}
+
+.info-card--cyan {
+  background: var(--comic-cyan-soft);
+}
+
+.info-card h3 {
+  font-family: var(--font-comic);
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+  color: var(--comic-ink);
+}
+
+.contact-item {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--comic-ink);
+  margin-bottom: 0.75rem;
+  overflow-wrap: anywhere;
 }
 
 .btn-whatsapp {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: #25D366;
-  color: white !important;
-  padding: 0.65rem 1.4rem;
-  border-radius: var(--clay-radius-pill);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  border: none;
-  box-shadow: 6px 6px 15px rgba(37, 211, 102, 0.2), inset 3px 3px 6px rgba(255, 255, 255, 0.3), inset -3px -3px 6px rgba(0, 0, 0, 0.1);
+  background: var(--comic-green);
+  color: var(--comic-ink);
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
 }
 
 .btn-whatsapp:hover {
-  background: #128C7E;
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 8px 8px 20px rgba(37, 211, 102, 0.3), inset 3px 3px 6px rgba(255, 255, 255, 0.3), inset -3px -3px 6px rgba(0, 0, 0, 0.1);
+  background: #33EB91;
 }
 
 .social-grid {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
 }
 
 .social-link {
-  font-size: 0.88rem;
-  font-weight: 600;
-  padding: 0.5rem 1.1rem;
-  background: rgba(255, 255, 255, 0.6);
-  border-radius: var(--clay-radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  color: var(--text-secondary);
-  box-shadow: inset 3px 3px 6px rgba(255, 255, 255, 0.8), inset -3px -3px 6px rgba(0, 0, 0, 0.04);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.4rem 0.75rem;
+  background: #FFFFFF;
+  border-radius: 6px;
+  border: 2px solid var(--comic-ink);
+  box-shadow: 2px 2px 0px var(--comic-ink);
+  color: var(--comic-ink);
 }
 
 .social-link:hover {
-  background: var(--accent-primary);
-  color: white;
-  border-color: var(--accent-primary);
-  transform: translateY(-2px) scale(1.06);
-  box-shadow: var(--clay-shadow-out);
+  background: var(--comic-yellow);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--comic-ink);
 }
 
-@media (max-width: 768px) {
-  .contact__grid {
-    grid-template-columns: 1fr;
-    padding: 1.75rem;
-  }
-}
-
-@media (max-width: 480px) {
+@media (min-width: 768px) {
   .section-header {
-    margin-bottom: 2rem;
-  }
-
-  .section-title {
-    font-size: 2rem;
+    margin-bottom: 2.5rem;
   }
 
   .section-subtitle {
-    font-size: 1rem;
+    font-size: 1.05rem;
   }
 
   .contact__grid {
-    padding: 1.25rem;
-    gap: 1.25rem;
-  }
-
-  .form-group {
-    margin-bottom: 1.25rem;
-  }
-
-  .form-group input,
-  .form-group textarea {
-    padding: 0.85rem 1rem;
+    grid-template-columns: 1.4fr 1fr;
+    padding: 1.75rem;
+    gap: 1.75rem;
   }
 
   .info-card {
     padding: 1.25rem;
-  }
-
-  .contact-item {
-    overflow-wrap: anywhere;
-    font-size: 0.9rem;
-  }
-
-  .social-grid {
-    gap: 0.5rem;
-  }
-
-  .social-link {
-    padding: 0.45rem 0.85rem;
   }
 }
 </style>

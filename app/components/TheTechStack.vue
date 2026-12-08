@@ -2,9 +2,12 @@
   <section id="skills" class="skills">
     <div class="container">
       <div class="section-header">
-        <h2 :ref="setRef" class="section-title text-gradient reveal">Tech Stack</h2>
-        <p :ref="setRef" class="section-subtitle reveal stagger-1">The tools and technologies I use to bring ideas to life.</p>
+        <h2 :ref="setRef" class="comic-section-title comic-highlight-bar reveal">Tech Stack</h2>
+        <p :ref="setRef" class="section-subtitle reveal stagger-1">
+          The tools and technologies I use to bring ideas to life.
+        </p>
       </div>
+
       <div class="skills__grid">
         <div
           v-for="(skill, index) in skills"
@@ -14,7 +17,7 @@
           :class="['skill-card--' + skill.tint, 'stagger-' + (index + 2)]"
         >
           <div class="skill-card__icon-wrap">
-            <img :src="skill.iconUrl" alt="icon" class="skill-card__icon-img" />
+            <img :src="skill.iconUrl" :alt="skill.name" class="skill-card__icon-img" />
           </div>
           <h3 class="skill-card__name">{{ skill.name }}</h3>
         </div>
@@ -27,9 +30,9 @@
 const { setRef } = useRevealGroup()
 
 const skills = [
-  { name: 'JavaScript (Vue/Nuxt)', tint: 'mint', iconUrl: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=200&h=200&fit=crop' },
-  { name: 'Python (Flask)', tint: 'lavender', iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/500px-Python-logo-notext.svg.png' },
-  { name: 'MySQL', tint: 'orange', iconUrl: 'https://www.liblogo.com/img-logo/my425m198-mysql-logo-mysql-logo-free-icon-of-vector-logo.png' },
+  { name: 'JavaScript (Vue/Nuxt)', tint: 'yellow', iconUrl: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=200&h=200&fit=crop' },
+  { name: 'Python (Flask)', tint: 'cyan', iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/500px-Python-logo-notext.svg.png' },
+  { name: 'MySQL', tint: 'cream', iconUrl: 'https://www.liblogo.com/img-logo/my425m198-mysql-logo-mysql-logo-free-icon-of-vector-logo.png' },
   { name: 'Tensorflow', tint: 'pink', iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/TensorFlow_logo.svg/1280px-TensorFlow_logo.svg.png' },
 ]
 </script>
@@ -37,78 +40,66 @@ const skills = [
 <style scoped>
 .section-header {
   text-align: center;
-  margin-bottom: 4rem;
-}
-
-.section-title {
-  font-size: clamp(2.25rem, 4vw, 3rem);
-  font-weight: 800;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .section-subtitle {
-  font-size: 1.15rem;
-  color: var(--text-secondary);
+  font-size: 0.9rem; /* 14.4px on mobile */
+  color: var(--comic-text-muted);
+  margin-top: 0.65rem;
 }
 
+/* Always 2 columns on mobile */
 .skills__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
 }
 
 .skill-card {
-  padding: 2.25rem 2rem;
-  border-radius: var(--clay-radius);
+  padding: 0.95rem 0.65rem;
+  border-radius: var(--comic-radius);
+  border: var(--comic-border);
+  box-shadow: var(--comic-shadow);
   text-align: center;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  border: 1.5px solid transparent;
-  box-shadow: var(--clay-shadow-out), var(--clay-shadow-in);
-  background: white;
-}
-
-.skill-card--mint {
-  background: var(--mint-soft);
-  border-color: rgba(126, 249, 255, 0.25);
-}
-
-.skill-card--lavender {
-  background: var(--lavender-soft);
-  border-color: rgba(230, 230, 250, 0.4);
-}
-
-.skill-card--orange {
-  background: var(--orange-soft);
-  border-color: rgba(255, 179, 71, 0.25);
-}
-
-.skill-card--pink {
-  background: var(--pink-soft);
-  border-color: rgba(255, 224, 239, 0.4);
+  background: #FFFFFF;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .skill-card:hover {
-  transform: translateY(-10px) scale(1.05) rotate(1deg);
-  box-shadow: var(--clay-shadow-deep), var(--clay-shadow-in);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--comic-shadow-lg);
+}
+
+.skill-card--yellow {
+  background: var(--comic-yellow-soft);
+}
+
+.skill-card--cyan {
+  background: var(--comic-cyan-soft);
+}
+
+.skill-card--cream {
+  background: #FFF9E6;
+}
+
+.skill-card--pink {
+  background: var(--comic-pink-soft);
 }
 
 .skill-card__icon-wrap {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 1.5rem;
-  border-radius: var(--clay-radius-sm);
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 0.65rem;
+  border-radius: 8px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow: inset 4px 4px 10px rgba(255, 255, 255, 0.9), inset -4px -4px 10px rgba(0, 0, 0, 0.04);
+  background: #FFFFFF;
+  border: 2px solid var(--comic-ink);
+  box-shadow: 2px 2px 0px var(--comic-ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.skill-card:hover .skill-card__icon-wrap {
-  transform: scale(1.1) rotate(-2deg);
+  padding: 6px;
 }
 
 .skill-card__icon-img {
@@ -118,42 +109,34 @@ const skills = [
 }
 
 .skill-card__name {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--comic-ink);
+  line-height: 1.25;
 }
 
-@media (max-width: 768px) {
-  .skills__grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
-  }
-}
-
-@media (max-width: 480px) {
+@media (min-width: 768px) {
   .section-header {
-    margin-bottom: 2rem;
-  }
-
-  .section-title {
-    font-size: 2rem;
+    margin-bottom: 2.5rem;
   }
 
   .section-subtitle {
-    font-size: 1rem;
+    font-size: 1.05rem;
   }
 
   .skills__grid {
-    gap: 0.75rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
   }
 
   .skill-card {
-    padding: 1.25rem 0.75rem;
+    padding: 1.5rem 1rem;
   }
 
   .skill-card__icon-wrap {
-    width: 56px;
-    height: 56px;
+    width: 64px;
+    height: 64px;
     margin-bottom: 1rem;
   }
 

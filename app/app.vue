@@ -1,9 +1,5 @@
 <template>
   <div class="app-wrapper">
-    <!-- Decorative floating blobs -->
-    <div class="blob blob--1"></div>
-    <div class="blob blob--2"></div>
-    <div class="blob blob--3"></div>
     <TheHeader />
     <main>
       <TheHero />
@@ -25,6 +21,7 @@ import '~/assets/css/main.css'
 useHead({
   title: 'Alan Jamlu | Fullstack Web Developer',
   meta: [
+    { name: 'viewport', content: 'width=device-width, initial-scale=1' },
     { name: 'description', content: 'Portfolio of Alan Jamlu, a Fullstack Web Developer specializing in Nuxt.js, Vue.js, and modern JavaScript applications.' },
     { name: 'keywords', content: 'Alan Jamlu, Web Developer, Fullstack, Nuxt.js, Vue.js, JavaScript, Portfolio' }
   ],
@@ -48,67 +45,27 @@ useHead({
   position: relative;
   min-height: 100vh;
   z-index: 0;
-  background: var(--bg-primary);
+  background-color: var(--comic-paper);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.085) 1px, transparent 1px);
+  background-size: 14px 14px;
 }
 
-/* Floating pastel blobs for organic depth */
-.blob {
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.35;
-  pointer-events: none;
-  z-index: -1;
-  animation: blobFloat 20s ease-in-out infinite;
-}
-
-.blob--1 {
-  width: 400px;
-  height: 400px;
-  background: var(--mint);
-  top: 10%;
-  left: -5%;
-  animation-delay: 0s;
-}
-
-.blob--2 {
-  width: 350px;
-  height: 350px;
-  background: var(--lavender);
-  top: 50%;
-  right: -8%;
-  animation-delay: -7s;
-}
-
-.blob--3 {
-  width: 300px;
-  height: 300px;
-  background: var(--orange);
-  bottom: 10%;
-  left: 30%;
-  animation-delay: -14s;
-}
-
-/* Custom scrollbar — clay feel */
+/* Custom scrollbar — comic ink style */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: var(--comic-paper);
+  border-left: 2px solid var(--comic-ink);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--mint-soft), var(--lavender-soft));
-  border-radius: 10px;
-  border: 2px solid var(--bg-primary);
+  background: var(--comic-yellow);
+  border: 2px solid var(--comic-ink);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, var(--mint), var(--lavender));
-}
-
-html {
-  scroll-behavior: smooth;
+  background: var(--comic-cyan);
 }
 </style>
