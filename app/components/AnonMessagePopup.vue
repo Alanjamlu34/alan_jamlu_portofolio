@@ -335,7 +335,7 @@ const sendMessage = async () => {
   }
 
   .anon-trigger {
-    padding: 0.75rem;
+    padding: 0.65rem;
     border-radius: 50%;
   }
 
@@ -344,9 +344,20 @@ const sendMessage = async () => {
   }
 
   .anon-popup {
-    left: 0.75rem;
-    right: 0.75rem;
+    left: 1rem;
+    right: 1rem;
     width: auto;
+    bottom: 4.5rem;
+    max-height: calc(100vh - 5.5rem);
+    padding: 1.25rem;
+  }
+
+  .anon-popup__title {
+    font-size: 1.05rem;
+  }
+
+  .anon-field textarea {
+    min-height: 5rem;
   }
 }
 </style>

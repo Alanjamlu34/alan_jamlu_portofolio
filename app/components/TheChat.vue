@@ -1,6 +1,6 @@
 <template>
   <!-- Chat Feature (Button Removed as per request) -->
-  <div class="fixed bottom-6 right-6 z-50">
+  <div class="chat-widget fixed bottom-6 right-6 z-50">
 
     <!-- Chat Window -->
     <div 
@@ -144,3 +144,12 @@ watch(isOpen, (newVal) => {
   }
 })
 </script>
+
+<style scoped>
+@media (max-width: 480px) {
+  .chat-widget > div {
+    width: calc(100vw - 2rem);
+    max-width: 24rem;
+  }
+}
+</style>

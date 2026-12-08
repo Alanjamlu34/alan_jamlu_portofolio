@@ -178,4 +178,39 @@
     align-items: center;
   }
 }
+
+@media (max-width: 480px) {
+  .hero {
+    min-height: auto;
+    padding: 6rem 0 3rem;
+  }
+
+  .hero__grid {
+    gap: 2rem;
+  }
+
+  .hero__badge {
+    padding: 0.5rem 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.8rem;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero__subtitle {
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__cta {
+    gap: 0.75rem;
+  }
+
+  .hero__cta .btn {
+    padding: 0.75rem 1.25rem;
+  }
+}
 </style>

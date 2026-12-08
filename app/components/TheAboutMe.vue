@@ -187,4 +187,33 @@ const { setRef } = useRevealGroup()
     gap: 4rem;
   }
 }
+
+@media (max-width: 480px) {
+  .about__grid {
+    gap: 2.5rem;
+  }
+
+  .about__experience {
+    bottom: -1rem;
+    right: -0.5rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .exp-number {
+    font-size: 2rem;
+  }
+
+  .about__description {
+    font-size: 1rem;
+  }
+
+  .about__stats {
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .stat-item {
+    padding: 1rem 0.75rem;
+  }
+}
 </style>

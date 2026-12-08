@@ -184,8 +184,33 @@ const projects = [
 }
 
 @media (max-width: 480px) {
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+  }
+
   .projects__grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .project-card__content {
+    padding: 1.25rem;
+  }
+
+  .project-card__title {
+    font-size: 1.25rem;
+  }
+
+  .project-card__description {
+    font-size: 1rem;
   }
 }
 </style>

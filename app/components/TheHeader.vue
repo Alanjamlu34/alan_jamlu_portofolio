@@ -172,4 +172,32 @@ onUnmounted(() => {
     pointer-events: all;
   }
 }
+
+@media (max-width: 480px) {
+  .header {
+    width: calc(100% - 1rem);
+    padding: 0.65rem 1rem;
+  }
+
+  .header--scrolled {
+    padding: 0.55rem 1rem;
+  }
+
+  .fs-large {
+    font-size: 1.2rem;
+  }
+
+  .header__actions {
+    gap: 0.5rem;
+  }
+
+  .btn-sm {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.82rem;
+  }
+
+  .header__nav {
+    padding: 1rem;
+  }
+}
 </style>

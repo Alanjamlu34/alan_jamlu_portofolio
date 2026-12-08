@@ -168,4 +168,45 @@ const { setRef } = useRevealGroup()
     text-align: center;
   }
 }
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 3rem 0 2rem;
+  }
+
+  .footer__content {
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .footer__brand h2 {
+    font-size: 1.75rem;
+  }
+
+  .footer__socials {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .social-pill {
+    padding: 0.5rem 0.9rem;
+  }
+
+  .important-note {
+    padding: 1.25rem;
+  }
+
+  .footer__note {
+    margin-bottom: 2rem;
+  }
+
+  .footer__bottom {
+    padding-top: 2rem;
+  }
+
+  .footer__links {
+    gap: 1rem;
+  }
+}
 </style>

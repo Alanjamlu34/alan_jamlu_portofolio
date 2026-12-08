@@ -129,4 +129,36 @@ const skills = [
     gap: 1.25rem;
   }
 }
+
+@media (max-width: 480px) {
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+  }
+
+  .skills__grid {
+    gap: 0.75rem;
+  }
+
+  .skill-card {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .skill-card__icon-wrap {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1rem;
+  }
+
+  .skill-card__name {
+    font-size: 1rem;
+  }
+}
 </style>

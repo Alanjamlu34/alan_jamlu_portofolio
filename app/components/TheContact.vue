@@ -28,7 +28,7 @@
           <div :ref="setRef" class="info-card info-card--mint reveal reveal-right stagger-2">
             <h3>Direct Contact</h3>
             <div class="contact-item">
-              <span>alanjamlu34@email.com</span>
+              <span>alanjamlu34@gmail.com</span>
             </div>
             <a href="https://wa.me/6281338827474" target="_blank" class="btn-whatsapp">
               WhatsApp Me
@@ -304,6 +304,51 @@ const sendMessage = async () => {
   .contact__grid {
     grid-template-columns: 1fr;
     padding: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+  }
+
+  .contact__grid {
+    padding: 1.25rem;
+    gap: 1.25rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 0.85rem 1rem;
+  }
+
+  .info-card {
+    padding: 1.25rem;
+  }
+
+  .contact-item {
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+  }
+
+  .social-grid {
+    gap: 0.5rem;
+  }
+
+  .social-link {
+    padding: 0.45rem 0.85rem;
   }
 }
 </style>
